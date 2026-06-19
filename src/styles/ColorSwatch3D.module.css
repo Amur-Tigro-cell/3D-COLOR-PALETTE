@@ -1,0 +1,133 @@
+.swatchWrapper {
+  position: relative;
+  flex: 1;
+  min-width: 120px;
+  max-width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.swatch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 20px;
+  background: var(--swatch-color);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 50%, rgba(0,0,0,0.15) 100%);
+  border-radius: inherit;
+}
+
+.shine {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(0,0,0,0.25);
+  border-radius: inherit;
+  transition: opacity 0.18s ease;
+  backdrop-filter: blur(2px);
+}
+
+.copyBtn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.copyBtn:hover { background: rgba(255,255,255,0.25); }
+
+.colorValues {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+.colorValues span { cursor: pointer; padding: 2px 4px; border-radius: 4px; transition: background 0.12s; }
+.colorValues span:hover { background: rgba(255,255,255,0.15); }
+
+.removeBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.removeBtn:hover { background: rgba(220, 50, 50, 0.5); }
+
+.pickerLabel {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.colorInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.indexBadge {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.swatchShadow {
+  width: 80%;
+  height: 20px;
+  margin-top: 8px;
+  border-radius: 50%;
+  filter: blur(8px);
+  transform: scaleY(0.5);
+}

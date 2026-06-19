@@ -1,0 +1,73 @@
+.app {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+.swatchSection { margin-bottom: 0; }
+
+.swatchHeader { margin-bottom: 28px; }
+.sectionTitle { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+.sectionSub { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+.swatchRow {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.shadeSection { margin-top: 32px; }
+.shadePicker { display: flex; align-items: center; gap: 12px; }
+.shadeLabel { font-size: 0.75rem; color: var(--text-muted); }
+.shadeSwatches { display: flex; gap: 8px; }
+.shadeDot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.shadeDot:hover { transform: scale(1.15); }
+.shadeActive { border-color: #fff !important; transform: scale(1.15); }
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+}
+.col { display: flex; flex-direction: column; }
+.mt { margin-top: 16px; }
+
+.bgGlow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 20%, color-mix(in srgb, var(--c1) 12%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 35% at 80% 80%, color-mix(in srgb, var(--c2) 10%, transparent) 0%, transparent 70%);
+  transition: background 1s ease;
+}
+
+@media (max-width: 900px) {
+  .columns { grid-template-columns: 1fr; }
+  .container { padding: 24px 16px 60px; }
+}
+
+@media (max-width: 600px) {
+  .swatchRow { gap: 10px; }
+}
